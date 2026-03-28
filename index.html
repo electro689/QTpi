@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QTπ | Cutie Pie Natural Face Wash – Biowaste to Glow</title>
+<meta name="description" content="QTπ turns biowaste into premium natural cleansing face wash for teens. Eco-friendly, gentle, glow-giving, zero harsh chemicals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        navy: '#070B1A',
+        sakura: '#FFB7C5',
+        npink: '#FF2D78',
+        ncyan: '#00F5FF',
+        ngold: '#C9A84C',
+      }
+    }
+  }
+}
+</script>
+<style>
+:root {
+  --navy: #070B1A;
+  --navy-mid: #0D1530;
+  --sakura: #FFB7C5;
+  --npink: #FF2D78;
+  --ncyan: #00F5FF;
+  --gold: #C9A84C;
+  --gold-light: #F0D060;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:#e8e0f0;overflow-x:hidden;cursor:none}
+#cur{width:10px;height:10px;background:var(--npink);border-radius:50%;position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--npink),0 0 24px var(--npink);transition:width .15s,height .15s;mix-blend-mode:screen}
+#cur2{width:30px;height:30px;border:1px solid rgba(255,45,120,.5);border-radius:50%;position:fixed;z-index:9998;pointer-events:none;transform:translate(-50%,-50%);transition:all .12s ease}
+#glcanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#overlay{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 10%,rgba(7,11,26,.15) 0%,rgba(7,11,26,.72) 100%);pointer-events:none}
+#app{position:relative;z-index:2}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 28px;transition:all .4s}
+nav.scrolled{background:rgba(7,11,26,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,.18)}
+.nav-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:18px}
+.glass-p{background:rgba(255,45,120,.06);backdrop-filter:blur(16px);border:1px solid rgba(255,45,120,.2);border-radius:18px}
+.glass-g{background:rgba(201,168,76,.06);backdrop-filter:blur(16px);border:1px solid rgba(201,168,76,.22);border-radius:18px}
+.glass-c{background:rgba(0,245,255,.05);backdrop-filter:blur(16px);border:1px solid rgba(0,245,255,.18);border-radius:18px}
+.btn-p{background:linear-gradient(135deg,#FF2D78,#e0005a);border:1px solid rgba(255,45,120,.5);box-shadow:0 0 22px rgba(255,45,120,.5),0 0 50px rgba(255,45,120,.15);color:#fff;border-radius:50px;padding:13px 34px;font-weight:600;font-size:.9rem;letter-spacing:.05em;transition:all .3s;cursor:none;display:inline-block}
+.btn-p:hover{box-shadow:0 0 34px rgba(255,45,120,.85),0 0 70px rgba(255,45,120,.35);transform:translateY(-2px) scale(1.03)}
+.btn-g{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.45);box-shadow:0 0 14px rgba(201,168,76,.2);color:var(--gold-light);border-radius:50px;padding:13px 34px;font-weight:500;font-size:.9rem;letter-spacing:.05em;transition:all .3s;cursor:none;display:inline-block}
+.btn-g:hover{background:rgba(201,168,76,.12);box-shadow:0 0 26px rgba(201,168,76,.45);transform:translateY(-2px)}
+.btn-c{background:linear-gradient(135deg,#00F5FF,#0099cc);border:1px solid rgba(0,245,255,.35);box-shadow:0 0 16px rgba(0,245,255,.3);color:#070B1A;border-radius:50px;padding:11px 26px;font-weight:700;font-size:.85rem;letter-spacing:.04em;transition:all .3s;cursor:none;display:inline-block}
+.btn-c:hover{box-shadow:0 0 28px rgba(0,245,255,.65);transform:scale(1.05)}
+.hero-title{font-family:'Playfair Display',serif;font-weight:900;line-height:1.05;background:linear-gradient(135deg,#fff 0%,#FFD6E0 35%,#FFB7C5 65%,#FF2D78 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 28px rgba(255,45,120,.4))}
+.sec-title{font-family:'Playfair Display',serif;font-weight:700;line-height:1.15}
+.neon-p{color:var(--npink);text-shadow:0 0 10px var(--npink),0 0 28px var(--npink)}
+.neon-c{color:var(--ncyan);text-shadow:0 0 10px var(--ncyan),0 0 28px var(--ncyan)}
+.neon-g{color:var(--gold-light);text-shadow:0 0 10px var(--gold),0 0 24px var(--gold-light)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-36px);transition:opacity .75s ease,transform .75s ease}
+.reveal-l.on{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal-r.on{opacity:1;transform:translateX(0)}
+.float-a{animation:flt 4s ease-in-out infinite}
+.float-b{animation:flt 4s ease-in-out infinite;animation-delay:.9s}
+.float-c{animation:flt 4s ease-in-out infinite;animation-delay:1.8s}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+.pulse-p{animation:pp 2.5s ease-in-out infinite}
+@keyframes pp{0%,100%{box-shadow:0 0 18px rgba(255,45,120,.4),0 0 50px rgba(255,45,120,.15)}50%{box-shadow:0 0 36px rgba(255,45,120,.8),0 0 80px rgba(255,45,120,.3)}}
+.spin-s{animation:spn 14s linear infinite}
+.spin-sr{animation:spn 20s linear infinite reverse}
+@keyframes spn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.story-card{transition:transform .4s}
+.story-card:hover{transform:translateY(-8px)}
+.testi-card{transition:transform .35s}
+.testi-card:hover{transform:translateY(-6px) scale(1.02)}
+.prod-card{transition:transform .4s;cursor:none}
+.prod-card:hover{transform:translateY(-10px)}
+.ing{transition:transform .3s,filter .3s;cursor:none;display:inline-block}
+.ing:hover{transform:scale(1.2) rotate(8deg);filter:drop-shadow(0 0 10px var(--npink))}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,var(--ncyan),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.div-glow{height:1px;background:linear-gradient(90deg,transparent,var(--npink),var(--gold),var(--ncyan),transparent);opacity:.3}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--npink);border-radius:2px}
+html.light body{background:#FFF0F3;color:#1A0A14;cursor:auto}
+html.light #overlay{background:radial-gradient(ellipse at 50% 10%,rgba(255,240,243,.05) 0%,rgba(255,240,243,.6) 100%)}
+html.light nav.scrolled{background:rgba(255,240,243,.92)}
+html.light .glass{background:rgba(255,255,255,.55);border-color:rgba(255,183,197,.4)}
+html.light #cur,html.light #cur2{display:none}
+@media(max-width:768px){.nav-links{display:none!important}body{cursor:auto}#cur,#cur2{display:none}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+<canvas id="glcanvas"></canvas>
+<div id="overlay"></div>
+<div id="app">
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#hero" style="cursor:none">
+      <svg width="90" height="36" viewBox="0 0 90 36">
+        <defs>
+          <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF0A0"/><stop offset="50%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+          <filter id="gf"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <text x="2" y="27" font-family="Playfair Display,serif" font-size="22" font-weight="900" fill="#ffffff" stroke="url(#lg1)" stroke-width="0.4">QT</text>
+        <text x="48" y="28" font-family="Playfair Display,serif" font-size="24" font-weight="900" fill="url(#lg1)" filter="url(#gf)">π</text>
+      </svg>
+    </a>
+    <div class="nav-links flex gap-8">
+      <a href="#story" class="text-sm font-medium text-white/60 hover:text-pink-300 transition-colors" style="cursor:none">Story</a>
+      <a href="#product" class="text-sm font-medium text-white/60 hover:text-pink-300 transition-colors" style="cursor:none">Product</a>
+      <a href="#love" class="text-sm font-medium text-white/60 hover:text-pink-300 transition-colors" style="cursor:none">Reviews</a>
+      <a href="#shop" class="text-sm font-medium text-white/60 hover:text-pink-300 transition-colors" style="cursor:none">Shop</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="themeBtn" class="glass w-9 h-9 rounded-full flex items-center justify-center text-base hover:scale-110 transition-transform" style="cursor:none">🌸</button>
+      <a href="#shop" class="btn-p hidden md:inline-block text-sm" style="cursor:none">Shop ✨</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="min-h-screen flex items-center justify-center text-center px-6 pt-20 pb-16 relative">
+  <div class="max-w-4xl mx-auto">
+    <div class="reveal mb-8">
+      <span class="glass-p inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold tracking-widest uppercase" style="color:var(--sakura)">
+        🌿 100% Natural &nbsp;·&nbsp; Zero Harsh Chemicals &nbsp;·&nbsp; Eco First
+      </span>
+    </div>
+    <!-- Logo -->
+    <div class="reveal mb-6">
+      <svg width="300" height="110" viewBox="0 0 300 110" class="mx-auto">
+        <defs>
+          <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF0A0"/><stop offset="35%" stop-color="#F0D060"/><stop offset="65%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+          <linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#FFD6E0"/>
+          </linearGradient>
+          <filter id="hgf"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <pattern id="wp" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M0 10 Q5 5 10 10 Q15 15 20 10" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect x="6" y="4" width="288" height="102" rx="12" fill="url(#wp)" stroke="url(#hg1)" stroke-width="1.2" opacity="0.5"/>
+        <text x="22" y="82" font-family="Playfair Display,serif" font-size="74" font-weight="900" fill="url(#hg2)" stroke="url(#hg1)" stroke-width="0.6">QT</text>
+        <text x="178" y="86" font-family="Playfair Display,serif" font-size="80" font-weight="900" fill="url(#hg1)" filter="url(#hgf)">π</text>
+      </svg>
+    </div>
+    <h1 class="hero-title reveal text-5xl md:text-7xl mb-6" style="transition-delay:.05s">
+      Biowaste.<br>Beauty.<br><em>Cutie Glow.</em>
+    </h1>
+    <p class="reveal text-lg font-light text-white/70 max-w-xl mx-auto mb-10 leading-relaxed" style="transition-delay:.1s">
+      Natural face wash for teens who care about their skin<span class="neon-p">…</span> and the planet 🌍<br>
+      <span class="text-sm" style="color:var(--sakura)">Made from biowaste. Powered by science. Made for you.</span>
+    </p>
+    <div class="reveal flex flex-wrap gap-4 justify-center mb-14" style="transition-delay:.2s">
+      <a href="#shop" class="btn-p pulse-p" style="cursor:none">✨ Shop Now</a>
+      <a href="#story" class="btn-g" style="cursor:none">Watch the Magic →</a>
+    </div>
+    <!-- Floating bottle -->
+    <div class="reveal flex justify-center" style="transition-delay:.3s">
+      <div class="float-a">
+        <svg width="110" height="190" viewBox="0 0 120 200">
+          <defs>
+            <linearGradient id="bot1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE0EA"/><stop offset="50%" stop-color="#FFB7C5"/><stop offset="100%" stop-color="#FF2D78" stop-opacity=".9"/>
+            </linearGradient>
+            <linearGradient id="bsh1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(255,255,255,.4)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+            <linearGradient id="bcap1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF0A0"/><stop offset="100%" stop-color="#8B6914"/>
+            </linearGradient>
+            <filter id="bgf"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="60" cy="186" rx="36" ry="8" fill="rgba(255,45,120,.28)" filter="url(#bgf)"/>
+          <rect x="27" y="63" width="66" height="120" rx="23" fill="url(#bot1)" filter="url(#bgf)"/>
+          <rect x="33" y="73" width="18" height="86" rx="9" fill="url(#bsh1)" opacity=".75"/>
+          <rect x="39" y="37" width="42" height="30" rx="8" fill="#FFB7C5"/>
+          <rect x="35" y="23" width="50" height="18" rx="8" fill="url(#bcap1)"/>
+          <rect x="33" y="88" width="54" height="70" rx="11" fill="rgba(7,11,26,.36)"/>
+          <text x="60" y="116" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" font-weight="900" fill="#FFF0A0">QTπ</text>
+          <text x="60" y="130" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="5.5" fill="rgba(255,255,255,.82)" letter-spacing="1.5">GENTLE CLEANSER</text>
+          <line x1="38" y1="138" x2="82" y2="138" stroke="rgba(255,214,224,.22)" stroke-width=".5"/>
+          <text x="60" y="148" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="5" fill="rgba(255,214,224,.6)">For Teens · 120ml</text>
+          <text x="8" y="78" font-size="13">✨</text>
+          <text x="100" y="98" font-size="11">🌸</text>
+          <text x="10" y="148" font-size="10">⭐</text>
+          <text x="98" y="158" font-size="10">💫</text>
+          <text x="53" y="18" font-size="9">🌿</text>
+        </svg>
+      </div>
+    </div>
+    <div class="mt-8 flex flex-col items-center gap-2 opacity-40">
+      <span class="text-xs tracking-widest uppercase" style="color:var(--sakura)">Scroll to explore</span>
+      <div style="width:1px;height:38px;background:linear-gradient(to bottom,var(--sakura),transparent)"></div>
+    </div>
+  </div>
+</section>
+
+<div class="div-glow"></div>
+
+<!-- STORY -->
+<section id="story" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="text-xs font-semibold tracking-widest uppercase neon-p mb-3 block">Our Origin Story</span>
+      <h2 class="sec-title text-4xl md:text-5xl text-white mb-4">From Trash <span class="neon-g">to Treasure</span></h2>
+      <p class="text-white/55 max-w-lg mx-auto leading-relaxed">We looked at biowaste — fruit peels, coffee grounds, food scraps — and saw something different. We saw <em style="color:var(--sakura)">the future of skincare.</em></p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+      <div class="story-card glass-p p-6 text-center reveal" style="transition-delay:0s">
+        <div class="text-5xl mb-4">🍊🍋🫐</div>
+        <h3 class="font-bold text-white mb-2">Biowaste</h3>
+        <p class="text-xs text-white/50 leading-relaxed">Fruit peels, coffee grounds & food scraps collected from local kitchens</p>
+        <div class="mt-3 text-xs neon-p font-semibold">Step 01</div>
+      </div>
+      <div class="hidden md:flex justify-center">
+        <svg width="40" height="24" viewBox="0 0 40 24"><defs><linearGradient id="ag1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF2D78"/><stop offset="100%" stop-color="#C9A84C"/></linearGradient></defs><path d="M0 12 H32 M24 4 L36 12 L24 20" stroke="url(#ag1)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="story-card glass-g p-6 text-center reveal" style="transition-delay:.12s">
+        <div class="text-5xl mb-4">🧪⚗️🔬</div>
+        <h3 class="font-bold text-white mb-2">Fermentation</h3>
+        <p class="text-xs text-white/50 leading-relaxed">Natural enzymatic fermentation unlocks powerful active compounds</p>
+        <div class="mt-3 text-xs neon-g font-semibold">Step 02</div>
+      </div>
+      <div class="hidden md:flex justify-center">
+        <svg width="40" height="24" viewBox="0 0 40 24"><defs><linearGradient id="ag2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#00F5FF"/></linearGradient></defs><path d="M0 12 H32 M24 4 L36 12 L24 20" stroke="url(#ag2)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="story-card glass-c p-6 text-center reveal" style="transition-delay:.24s">
+        <div class="text-center mb-3">
+          <div class="float-b inline-block">
+            <svg width="48" height="80" viewBox="0 0 120 200" class="mx-auto">
+              <defs><linearGradient id="ms1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD6E0"/><stop offset="100%" stop-color="#FF2D78" stop-opacity=".9"/></linearGradient></defs>
+              <ellipse cx="60" cy="188" rx="30" ry="7" fill="rgba(0,245,255,.18)"/>
+              <rect x="28" y="65" width="64" height="120" rx="22" fill="url(#ms1)"/>
+              <rect x="40" y="38" width="40" height="32" rx="8" fill="#FFB7C5"/>
+              <rect x="36" y="24" width="48" height="18" rx="8" fill="#C9A84C"/>
+              <rect x="34" y="90" width="52" height="58" rx="10" fill="rgba(7,11,26,.32)"/>
+              <text x="60" y="116" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" font-weight="900" fill="#FFF0A0">QTπ</text>
+            </svg>
+          </div>
+        </div>
+        <h3 class="font-bold text-white mb-2">QTπ is Born ✨</h3>
+        <p class="text-xs text-white/50 leading-relaxed">Pure, gentle, glow-giving face wash in biodegradable packaging</p>
+        <div class="mt-3 text-xs neon-c font-semibold">Step 03</div>
+      </div>
+    </div>
+    <div class="text-center mt-12 reveal">
+      <p class="text-white/40 text-sm">Every bottle repurposes <span class="neon-g font-semibold">~200g of biowaste</span> that would otherwise go to landfill.</p>
+    </div>
+  </div>
+</section>
+
+<div class="div-glow"></div>
+
+<!-- PRODUCT -->
+<section id="product" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <!-- Bottle visual -->
+      <div class="reveal-l flex justify-center relative">
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="spin-s" style="width:270px;height:270px;border:1px dashed rgba(255,45,120,.18);border-radius:50%;position:absolute"></div>
+          <div class="spin-sr" style="width:330px;height:330px;border:1px dashed rgba(201,168,76,.12);border-radius:50%;position:absolute"></div>
+        </div>
+        <div style="width:240px;height:240px;background:radial-gradient(circle,rgba(255,45,120,.16) 0%,transparent 70%);border-radius:50%;position:absolute"></div>
+        <div class="float-a relative z-10">
+          <svg width="170" height="285" viewBox="0 0 120 200">
+            <defs>
+              <linearGradient id="pb1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE0EA"/><stop offset="40%" stop-color="#FFB7C5"/><stop offset="100%" stop-color="#FF2D78" stop-opacity=".95"/>
+              </linearGradient>
+              <linearGradient id="pb2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(255,255,255,.42)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <linearGradient id="pc1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF0A0"/><stop offset="100%" stop-color="#8B6914"/>
+              </linearGradient>
+              <filter id="pbf"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="60" cy="190" rx="38" ry="9" fill="rgba(255,45,120,.28)" filter="url(#pbf)"/>
+            <rect x="26" y="63" width="68" height="122" rx="24" fill="url(#pb1)" filter="url(#pbf)"/>
+            <rect x="32" y="73" width="20" height="90" rx="10" fill="url(#pb2)" opacity=".78"/>
+            <rect x="38" y="36" width="44" height="32" rx="9" fill="#FFB7C5"/>
+            <rect x="34" y="22" width="52" height="18" rx="9" fill="url(#pc1)"/>
+            <rect x="33" y="86" width="54" height="72" rx="12" fill="rgba(7,11,26,.38)"/>
+            <text x="60" y="114" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" font-weight="900" fill="#FFF0A0">QTπ</text>
+            <text x="60" y="128" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="5.5" fill="rgba(255,255,255,.85)" letter-spacing="1.5">GENTLE CLEANSER</text>
+            <line x1="38" y1="136" x2="82" y2="136" stroke="rgba(255,214,224,.22)" stroke-width=".5"/>
+            <text x="60" y="148" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="5" fill="rgba(255,214,224,.6)">For Teens · 120ml · Natural</text>
+            <text x="4" y="54" font-size="14" class="float-b">✨</text>
+            <text x="100" y="90" font-size="12" class="float-c">🌸</text>
+            <text x="7" y="148" font-size="10" class="float-a">⭐</text>
+            <text x="100" y="160" font-size="11" class="float-b">💫</text>
+            <text x="50" y="12" font-size="9" class="float-c">🌿</text>
+          </svg>
+        </div>
+      </div>
+      <!-- Info -->
+      <div class="reveal-r">
+        <span class="text-xs font-semibold tracking-widest uppercase neon-p mb-3 block">Hero Product</span>
+        <h2 class="sec-title text-4xl md:text-5xl text-white mb-3">QTπ Gentle<br><span class="neon-g">Cleanser</span></h2>
+        <p class="text-white/60 mb-8 leading-relaxed">Crafted from fermented biowaste enzymes, gentle enough for sensitive teen skin, powerful enough to actually work.</p>
+        <div class="grid grid-cols-2 gap-3 mb-8">
+          <div class="glass-p p-4 rounded-2xl">
+            <div class="text-2xl mb-2">🌸</div>
+            <div class="text-sm font-semibold text-white">Clears Acne</div>
+            <div class="text-xs text-white/50 mt-1">Natural enzymes target breakouts gently</div>
+          </div>
+          <div class="glass-g p-4 rounded-2xl">
+            <div class="text-2xl mb-2">⚖️</div>
+            <div class="text-sm font-semibold text-white">Balances Oil</div>
+            <div class="text-xs text-white/50 mt-1">No over-drying. Just balanced skin</div>
+          </div>
+          <div class="glass-c p-4 rounded-2xl">
+            <div class="text-2xl mb-2">💧</div>
+            <div class="text-sm font-semibold text-white">Super Gentle</div>
+            <div class="text-xs text-white/50 mt-1">Safe for sensitive & combination skin</div>
+          </div>
+          <div class="glass p-4 rounded-2xl">
+            <div class="text-2xl mb-2">♻️</div>
+            <div class="text-sm font-semibold text-white">Eco Packaging</div>
+            <div class="text-xs text-white/50 mt-1">100% biodegradable bottle & lid</div>
+          </div>
+        </div>
+        <div class="mb-8">
+          <p class="text-xs font-semibold tracking-wider uppercase text-white/40 mb-3">Key Ingredients</p>
+          <div class="flex flex-wrap gap-3">
+            <span class="ing glass-p px-4 py-2 text-sm rounded-full text-white/80">🍊 Citrus Peel</span>
+            <span class="ing glass-g px-4 py-2 text-sm rounded-full text-white/80">☕ Coffee Enzyme</span>
+            <span class="ing glass-c px-4 py-2 text-sm rounded-full text-white/80">🫐 Berry AHA</span>
+            <span class="ing glass px-4 py-2 text-sm rounded-full text-white/80">🌿 Fermented Aloe</span>
+          </div>
+        </div>
+        <a href="#shop" class="btn-p" style="cursor:none">Add to Cart — ₹599 ✨</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-glow"></div>
+
+<!-- STATS -->
+<section class="py-20 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="glass p-10 rounded-3xl reveal">
+      <p class="text-center text-xs font-semibold tracking-widest uppercase neon-g mb-10">Clinically Cute</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div><div class="stat-n">94%</div><div class="text-xs text-white/50 mt-1">felt cleaner after 1 wash</div></div>
+        <div><div class="stat-n">87%</div><div class="text-xs text-white/50 mt-1">reduced breakouts in 2 weeks</div></div>
+        <div><div class="stat-n">0</div><div class="text-xs text-white/50 mt-1">harsh chemicals or parabens</div></div>
+        <div><div class="stat-n">200g</div><div class="text-xs text-white/50 mt-1">biowaste per bottle</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-glow"></div>
+
+<!-- REVIEWS -->
+<section id="love" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="text-xs font-semibold tracking-widest uppercase neon-p mb-3 block">Real Reviews</span>
+      <h2 class="sec-title text-4xl md:text-5xl text-white mb-4">Why Teens <span class="neon-c">Love</span> QTπ</h2>
+      <p class="text-white/50 max-w-md mx-auto text-sm">Real words from real teens. Unfiltered, unsponsored, unmistakably honest.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="testi-card glass-p p-7 reveal" style="transition-delay:0s">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FF2D78,#FFB7C5);display:flex;align-items:center;justify-content:center;font-size:1.2rem">👩</div>
+          <div><div class="font-semibold text-white text-sm">Aanya S., 17</div><div class="text-xs text-white/40">Mumbai</div></div>
+          <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed italic">"My skin is literally glowing and I stopped getting painful under-skin bumps. I've tried expensive stuff and nothing worked like QTπ. Also love that it's eco."</p>
+        <div class="mt-4 flex gap-2">
+          <span class="glass-p px-3 py-1 text-xs rounded-full" style="color:var(--sakura)">✨ Glow</span>
+          <span class="glass-p px-3 py-1 text-xs rounded-full" style="color:var(--sakura)">🌿 Eco</span>
+        </div>
+      </div>
+      <div class="testi-card glass-c p-7 reveal" style="transition-delay:.1s">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00F5FF,#0099cc);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🧑</div>
+          <div><div class="font-semibold text-white text-sm">Krish P., 16</div><div class="text-xs text-white/40">Pune</div></div>
+          <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed italic">"Bro this is insane. I have oily skin and it ACTUALLY controls oil without making my face feel like paper. The coffee enzyme one is my fave. 10/10."</p>
+        <div class="mt-4 flex gap-2">
+          <span class="glass-c px-3 py-1 text-xs rounded-full neon-c">💧 Balanced</span>
+          <span class="glass-c px-3 py-1 text-xs rounded-full neon-c">☕ Coffee</span>
+        </div>
+      </div>
+      <div class="testi-card glass-g p-7 reveal" style="transition-delay:.2s">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#C9A84C,#F0D060);display:flex;align-items:center;justify-content:center;font-size:1.2rem">👩</div>
+          <div><div class="font-semibold text-white text-sm">Zara M., 18</div><div class="text-xs text-white/40">Delhi</div></div>
+          <div class="ml-auto text-yellow-400 text-sm">★★★★☆</div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed italic">"Beautiful packaging, smells amazing, works really well. Love the eco mission. Only wish there was a bigger size — I finished it in 3 weeks haha."</p>
+        <div class="mt-4 flex gap-2">
+          <span class="glass-g px-3 py-1 text-xs rounded-full neon-g">🌸 Scent</span>
+          <span class="glass-g px-3 py-1 text-xs rounded-full neon-g">♻️ Eco</span>
+        </div>
+      </div>
+      <div class="testi-card glass p-7 reveal" style="transition-delay:.3s">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#9B59B6,#E91E8C);display:flex;align-items:center;justify-content:center;font-size:1.2rem">👩</div>
+          <div><div class="font-semibold text-white text-sm">Sia K., 15</div><div class="text-xs text-white/40">Bangalore</div></div>
+          <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed italic">"My mum was sceptical but even she loves it now 😂 My skin cleared up in 2 weeks and the redness around my nose went away. Bottle is also so cute!"</p>
+        <div class="mt-4 flex gap-2">
+          <span class="glass px-3 py-1 text-xs rounded-full text-white/60">🌺 Gentle</span>
+          <span class="glass px-3 py-1 text-xs rounded-full text-white/60">💅 Cute</span>
+        </div>
+      </div>
+      <div class="testi-card glass-p p-7 reveal" style="transition-delay:.4s">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FF6B9D,#FF2D78);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🧑</div>
+          <div><div class="font-semibold text-white text-sm">Aryan T., 17</div><div class="text-xs text-white/40">Hyderabad</div></div>
+          <div class="ml-auto text-yellow-400 text-sm">★★★★☆</div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed italic">"Finally a face wash that doesn't make my skin tight. Feels great knowing ingredients are from food waste. Kinda wild it's better than ₹2000 products."</p>
+        <div class="mt-4 flex gap-2">
+          <span class="glass-p px-3 py-1 text-xs rounded-full" style="color:var(--sakura)">💚 Natural</span>
+          <span class="glass-p px-3 py-1 text-xs rounded-full" style="color:var(--sakura)">💰 Value</span>
+        </div>
+      </div>
+      <div class="testi-card glass-c p-7 reveal" style="transition-delay:.5s">
+        <div class="flex items-center gap-3 mb-5">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#43E97B,#00F5FF);display:flex;align-items:center;justify-content:center;font-size:1.2rem">👩</div>
+          <div><div class="font-semibold text-white text-sm">Priya R., 16</div><div class="text-xs text-white/40">Chennai</div></div>
+          <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed italic">"My dermatologist approved this for me. She was impressed by the ingredient list. My hormonal acne has reduced so much in just one month!"</p>
+        <div class="mt-4 flex gap-2">
+          <span class="glass-c px-3 py-1 text-xs rounded-full neon-c">🔬 Approved</span>
+          <span class="glass-c px-3 py-1 text-xs rounded-full neon-c">🏆 Effective</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-glow"></div>
+
+<!-- SHOP -->
+<section id="shop" class="py-28 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="text-xs font-semibold tracking-widest uppercase neon-c mb-3 block">Get Yours</span>
+      <h2 class="sec-title text-4xl md:text-5xl text-white mb-4">Shop <span class="neon-p">QTπ</span></h2>
+      <p class="text-white/50 max-w-sm mx-auto text-sm">Clean skin. Clean planet. Cute packaging.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- P1 -->
+      <div class="prod-card glass p-6 rounded-3xl reveal" style="transition-delay:0s">
+        <div class="text-center mb-5">
+          <div class="float-a inline-block">
+            <svg width="85" height="140" viewBox="0 0 120 200">
+              <defs><linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD6E0"/><stop offset="100%" stop-color="#FF2D78" stop-opacity=".9"/></linearGradient></defs>
+              <ellipse cx="60" cy="188" rx="30" ry="7" fill="rgba(255,45,120,.18)"/>
+              <rect x="28" y="65" width="64" height="120" rx="22" fill="url(#s1)"/>
+              <rect x="35" y="75" width="15" height="75" rx="7" fill="rgba(255,255,255,.32)"/>
+              <rect x="40" y="38" width="40" height="30" rx="8" fill="#FFB7C5"/>
+              <rect x="36" y="24" width="48" height="17" rx="8" fill="#C9A84C"/>
+              <rect x="34" y="90" width="52" height="60" rx="10" fill="rgba(7,11,26,.34)"/>
+              <text x="60" y="116" text-anchor="middle" font-family="Playfair Display,serif" font-size="11" font-weight="900" fill="#FFF0A0">QTπ</text>
+              <text x="60" y="131" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="4.5" fill="rgba(255,255,255,.8)" letter-spacing="1">GENTLE CLEANSER</text>
+            </svg>
+          </div>
+        </div>
+        <div class="text-xs neon-p font-semibold tracking-wider uppercase mb-1">Bestseller</div>
+        <h3 class="font-bold text-white mb-1">Gentle Cleanser</h3>
+        <p class="text-xs text-white/50 mb-4 leading-relaxed">Original citrus + coffee enzyme. For all skin types.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xl font-bold neon-g">₹599</span>
+          <button class="btn-c" onclick="cartBurst(this)">Add 🛍️</button>
+        </div>
+      </div>
+      <!-- P2 -->
+      <div class="prod-card glass-p p-6 rounded-3xl reveal" style="transition-delay:.1s">
+        <div class="text-center mb-5">
+          <div class="float-b inline-block">
+            <svg width="85" height="140" viewBox="0 0 120 200">
+              <defs><linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#B3F0FF"/><stop offset="100%" stop-color="#00B4D8" stop-opacity=".9"/></linearGradient></defs>
+              <ellipse cx="60" cy="188" rx="30" ry="7" fill="rgba(0,245,255,.15)"/>
+              <rect x="28" y="65" width="64" height="120" rx="22" fill="url(#s2)"/>
+              <rect x="35" y="75" width="15" height="75" rx="7" fill="rgba(255,255,255,.28)"/>
+              <rect x="40" y="38" width="40" height="30" rx="8" fill="#B3F0FF"/>
+              <rect x="36" y="24" width="48" height="17" rx="8" fill="#C9A84C"/>
+              <rect x="34" y="90" width="52" height="60" rx="10" fill="rgba(7,11,26,.3)"/>
+              <text x="60" y="116" text-anchor="middle" font-family="Playfair Display,serif" font-size="11" font-weight="900" fill="#FFF0A0">QTπ</text>
+              <text x="60" y="131" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="4.5" fill="rgba(255,255,255,.8)" letter-spacing="1">HYDRA GLOW</text>
+            </svg>
+          </div>
+        </div>
+        <div class="text-xs neon-c font-semibold tracking-wider uppercase mb-1">New Drop</div>
+        <h3 class="font-bold text-white mb-1">Hydra Glow</h3>
+        <p class="text-xs text-white/50 mb-4 leading-relaxed">Berry AHA + aloe ferment. For dry & sensitive skin.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xl font-bold neon-g">₹649</span>
+          <button class="btn-c" onclick="cartBurst(this)">Add 🛍️</button>
+        </div>
+      </div>
+      <!-- P3 -->
+      <div class="prod-card glass-g p-6 rounded-3xl reveal" style="transition-delay:.2s">
+        <div class="text-center mb-5">
+          <div class="float-c inline-block">
+            <svg width="85" height="140" viewBox="0 0 120 200">
+              <defs><linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFEAB0"/><stop offset="100%" stop-color="#C9A84C" stop-opacity=".9"/></linearGradient></defs>
+              <ellipse cx="60" cy="188" rx="30" ry="7" fill="rgba(201,168,76,.18)"/>
+              <rect x="28" y="65" width="64" height="120" rx="22" fill="url(#s3)"/>
+              <rect x="35" y="75" width="15" height="75" rx="7" fill="rgba(255,255,255,.3)"/>
+              <rect x="40" y="38" width="40" height="30" rx="8" fill="#FFEAB0"/>
+              <rect x="36" y="24" width="48" height="17" rx="8" fill="#FF2D78"/>
+              <rect x="34" y="90" width="52" height="60" rx="10" fill="rgba(7,11,26,.28)"/>
+              <text x="60" y="116" text-anchor="middle" font-family="Playfair Display,serif" font-size="11" font-weight="900" fill="#070B1A">QTπ</text>
+              <text x="60" y="131" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="4.5" fill="rgba(7,11,26,.7)" letter-spacing="1">GOLD GLOW</text>
+            </svg>
+          </div>
+        </div>
+        <div class="text-xs neon-g font-semibold tracking-wider uppercase mb-1">Limited Edition</div>
+        <h3 class="font-bold text-white mb-1">Gold Glow</h3>
+        <p class="text-xs text-white/50 mb-4 leading-relaxed">Turmeric + mango enzyme. Brightening & anti-inflammatory.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xl font-bold neon-g">₹699</span>
+          <button class="btn-c" onclick="cartBurst(this)">Add 🛍️</button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-14 reveal">
+      <div class="glass-p p-8 rounded-3xl text-center">
+        <div class="text-4xl mb-4">🌸</div>
+        <h3 class="sec-title text-2xl text-white mb-3">Starter Kit — Save 20%</h3>
+        <p class="text-white/60 text-sm mb-6 max-w-sm mx-auto">Get all 3 formulas. Find your perfect match. Free biodegradable pouch included.</p>
+        <a href="#" class="btn-p" style="cursor:none">Get the Starter Kit — ₹1,499 ✨</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-glow"></div>
+
+<!-- FOOTER -->
+<footer class="py-16 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-12 mb-12">
+      <div>
+        <svg width="90" height="36" viewBox="0 0 90 36" class="mb-4">
+          <defs><linearGradient id="fl1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF0A0"/><stop offset="100%" stop-color="#C9A84C"/></linearGradient><filter id="ff2"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <text x="2" y="27" font-family="Playfair Display,serif" font-size="22" font-weight="900" fill="#ffffff" stroke="url(#fl1)" stroke-width="0.4">QT</text>
+          <text x="48" y="28" font-family="Playfair Display,serif" font-size="24" font-weight="900" fill="url(#fl1)" filter="url(#ff2)">π</text>
+        </svg>
+        <p class="text-white/40 text-sm leading-relaxed mb-5">Made from love (and leftover fruit peels) 💖<br>Biowaste → Your Cutest Glow ✨</p>
+        <div class="flex gap-4">
+          <a href="#" class="glass-p w-9 h-9 rounded-full flex items-center justify-center text-sm hover:scale-110 transition-transform" style="cursor:none">📸</a>
+          <a href="#" class="glass-c w-9 h-9 rounded-full flex items-center justify-center text-sm hover:scale-110 transition-transform" style="cursor:none">🎵</a>
+          <a href="#" class="glass-g w-9 h-9 rounded-full flex items-center justify-center text-sm hover:scale-110 transition-transform" style="cursor:none">▶️</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-5 tracking-wider">Explore</h4>
+        <div class="flex flex-col gap-3">
+          <a href="#story" class="text-sm text-white/40 hover:text-pink-300 transition-colors" style="cursor:none">Our Story</a>
+          <a href="#product" class="text-sm text-white/40 hover:text-pink-300 transition-colors" style="cursor:none">The Product</a>
+          <a href="#love" class="text-sm text-white/40 hover:text-pink-300 transition-colors" style="cursor:none">Reviews</a>
+          <a href="#shop" class="text-sm text-white/40 hover:text-pink-300 transition-colors" style="cursor:none">Shop</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-5 tracking-wider">Our Promise</h4>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3"><span class="glass-p w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0">♻️</span><span class="text-xs text-white/50">100% biodegradable packaging</span></div>
+          <div class="flex items-center gap-3"><span class="glass-g w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0">🌿</span><span class="text-xs text-white/50">Zero harsh chemicals ever</span></div>
+          <div class="flex items-center gap-3"><span class="glass-c w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0">🐰</span><span class="text-xs text-white/50">Cruelty-free & vegan certified</span></div>
+          <div class="flex items-center gap-3"><span class="glass w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0">🌍</span><span class="text-xs text-white/50">Carbon-neutral shipping</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="div-glow mb-6"></div>
+    <div class="flex flex-wrap gap-4 justify-between items-center">
+      <p class="text-white/25 text-xs">© 2025 QTπ Skincare. All rights reserved. Made with 💖 from biowaste.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-xs text-white/25 hover:text-white/50 transition-colors" style="cursor:none">Privacy</a>
+        <a href="#" class="text-xs text-white/25 hover:text-white/50 transition-colors" style="cursor:none">Terms</a>
+        <a href="#" class="text-xs text-white/25 hover:text-white/50 transition-colors" style="cursor:none">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /app -->
+
+<script>
+// ── CURSOR
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function animCur(){
+  cx+=(mx-cx)*.18; cy+=(my-cy)*.18;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  cur2.style.left=cx+'px'; cur2.style.top=cy+'px';
+  requestAnimationFrame(animCur);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';cur2.style.width='46px';cur2.style.height='46px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur2.style.width='30px';cur2.style.height='30px';});
+});
+
+// ── NAV
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50));
+
+// ── THEME
+const themeBtn=document.getElementById('themeBtn');
+let isDark=true;
+themeBtn.addEventListener('click',()=>{
+  isDark=!isDark;
+  document.documentElement.classList.toggle('dark',isDark);
+  document.documentElement.classList.toggle('light',!isDark);
+  themeBtn.textContent=isDark?'🌸':'🌙';
+});
+
+// ── SCROLL REVEAL
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+
+// ── CART BURST
+function cartBurst(btn){
+  const r=btn.getBoundingClientRect();
+  const bx=r.left+r.width/2, by=r.top+r.height/2;
+  const colors=['#FF2D78','#FFB7C5','#00F5FF','#F0D060','#ffffff'];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    const angle=(Math.PI*2*i)/20;
+    const dist=55+Math.random()*65;
+    const sz=4+Math.random()*6;
+    p.style.cssText=`position:fixed;left:${bx}px;top:${by}px;width:${sz}px;height:${sz}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:50%;
+      pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+      transition:all 0.65s cubic-bezier(0.25,0.46,0.45,0.94);`;
+    document.body.appendChild(p);
+    requestAnimationFrame(()=>{
+      p.style.left=(bx+Math.cos(angle)*dist)+'px';
+      p.style.top=(by+Math.sin(angle)*dist)+'px';
+      p.style.opacity='0';
+      p.style.transform='translate(-50%,-50%) scale(0)';
+    });
+    setTimeout(()=>p.remove(),750);
+  }
+  const orig=btn.textContent;
+  btn.textContent='✅ Added!';
+  setTimeout(()=>btn.textContent=orig,2000);
+}
+
+// ════════════════════════════════════════
+// WEBGL THREE.JS CHERRY BLOSSOM SYSTEM
+// ════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('glcanvas');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setClearColor(0x000000,0);
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,0.1,200);
+  camera.position.z=30;
+
+  // Mouse world pos
+  const mw=new THREE.Vector3();
+  document.addEventListener('mousemove',e=>{
+    mw.x=(e.clientX/window.innerWidth)*2-1;
+    mw.y=-((e.clientY/window.innerHeight)*2-1);
+    mw.x*=26; mw.y*=15;
+  });
+
+  // Petal texture
+  function mkTex(c1,c2){
+    const tc=document.createElement('canvas');
+    tc.width=tc.height=64;
+    const ctx=tc.getContext('2d');
+    const g=ctx.createRadialGradient(32,36,1,32,32,28);
+    g.addColorStop(0,c1); g.addColorStop(.65,c2); g.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=g;
+    ctx.beginPath(); ctx.ellipse(32,35,22,27,0,0,Math.PI*2); ctx.fill();
+    // vein lines
+    ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.lineWidth=0.8;
+    ctx.beginPath(); ctx.moveTo(32,50); ctx.quadraticCurveTo(40,30,32,10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(32,50); ctx.quadraticCurveTo(22,30,30,12); ctx.stroke();
+    return new THREE.CanvasTexture(tc);
+  }
+
+  const texs=[
+    mkTex('rgba(255,183,197,0.96)','rgba(255,100,150,0.35)'),
+    mkTex('rgba(255,230,240,0.92)','rgba(255,183,197,0.28)'),
+    mkTex('rgba(255,245,250,0.88)','rgba(255,150,180,0.22)'),
+    mkTex('rgba(240,160,200,0.90)','rgba(200,80,130,0.3)'),
+  ];
+
+  // Petal geometry
+  const pg=new THREE.BufferGeometry();
+  pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-0.32,0,0, 0.32,0,0, 0.14,0.65,0, -0.14,0.65,0]),3));
+  pg.setIndex([0,1,2, 0,2,3]);
+  pg.setAttribute('uv',new THREE.BufferAttribute(new Float32Array([0,0, 1,0, .85,1, .15,1]),2));
+  pg.computeVertexNormals();
+
+  const N=300;
+  const perT=Math.floor(N/texs.length);
+  const meshes=texs.map(tex=>{
+    const m=new THREE.InstancedMesh(pg,new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}),perT);
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(m); return m;
+  });
+
+  const total=perT*texs.length;
+  const X=new Float32Array(total),Y=new Float32Array(total),Z=new Float32Array(total);
+  const VX=new Float32Array(total),VY=new Float32Array(total);
+  const RX=new Float32Array(total),RY=new Float32Array(total),RZ=new Float32Array(total);
+  const WX=new Float32Array(total),WY=new Float32Array(total),WZ=new Float32Array(total);
+  const SC=new Float32Array(total),PH=new Float32Array(total);
+
+  for(let i=0;i<total;i++){
+    X[i]=(Math.random()-.5)*72; Y[i]=(Math.random()-.5)*54+22; Z[i]=(Math.random()-.5)*32;
+    VX[i]=(Math.random()-.5)*.04; VY[i]=-(Math.random()*.09+.035);
+    RX[i]=Math.random()*Math.PI*2; RY[i]=Math.random()*Math.PI*2; RZ[i]=Math.random()*Math.PI*2;
+    WX[i]=(Math.random()-.5)*.022; WY[i]=(Math.random()-.5)*.026; WZ[i]=(Math.random()-.5)*.016;
+    SC[i]=.38+Math.random()*.95; PH[i]=Math.random()*Math.PI*2;
+  }
+
+  // Glow dots
+  const gdg=new THREE.BufferGeometry();
+  const gp=new Float32Array(150*3);
+  for(let i=0;i<150;i++){gp[i*3]=(Math.random()-.5)*85;gp[i*3+1]=(Math.random()-.5)*65;gp[i*3+2]=(Math.random()-.5)*22-8;}
+  gdg.setAttribute('position',new THREE.BufferAttribute(gp,3));
+  const gm=new THREE.PointsMaterial({color:0xFFB7C5,size:.15,transparent:true,opacity:.4,sizeAttenuation:true});
+  scene.add(new THREE.Points(gdg,gm));
+
+  const dummy=new THREE.Object3D();
+  let t=0;
+  let sy=0;
+  window.addEventListener('scroll',()=>sy=window.scrollY);
+
+  function tick(){
+    requestAnimationFrame(tick);
+    t+=.016;
+    const wind=Math.sin(t*.38)*.014;
+    const sf=Math.min(sy/900,1);
+
+    for(let m2=0;m2<meshes.length;m2++){
+      const mesh=meshes[m2];
+      const base=m2*perT;
+      for(let i=0;i<perT;i++){
+        const g=base+i;
+        VX[g]+=wind*.08;
+        X[g]+=VX[g]+Math.sin(t*.28+PH[g])*.013;
+        Y[g]+=VY[g]+Math.cos(t*.22+PH[g])*.005;
+        Z[g]+=Math.sin(t*.18+PH[g])*.008;
+        // mouse repulsion
+        const dx=X[g]-mw.x, dy=Y[g]-mw.y;
+        const dd=Math.sqrt(dx*dx+dy*dy);
+        if(dd<6){const f=(6-dd)/6*.09; X[g]+=dx/dd*f; Y[g]+=dy/dd*f;}
+        // rotation
+        RX[g]+=WX[g]; RY[g]+=WY[g]; RZ[g]+=WZ[g]+Math.sin(t*.45+PH[g])*.004;
+        // reset
+        if(Y[g]<-32){X[g]=(Math.random()-.5)*72;Y[g]=32+Math.random()*12;Z[g]=(Math.random()-.5)*32;VX[g]=(Math.random()-.5)*.04;VY[g]=-(Math.random()*.09+.035);}
+        if(X[g]>40)X[g]=-40; if(X[g]<-40)X[g]=40;
+        dummy.position.set(X[g],Y[g],Z[g]);
+        dummy.rotation.set(RX[g],RY[g],RZ[g]);
+        const s=SC[g]*(1-sf*.45);
+        dummy.scale.set(s,s,s);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i,dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate=true;
+      mesh.material.opacity=Math.max(.12,1-sf*.8);
+    }
+    gm.opacity=.28+Math.sin(t*.5)*.14;
+    renderer.render(scene,camera);
+  }
+  tick();
+
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+})();
+</script>
+</body>
+</html>
